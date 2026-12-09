@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "name": "agentmesh_studio",
+    "version": "1.0.0",
+    "spec_profile": "worldwide-agentic-web-mvp-0.3",
+    "description": "Browser-native multi-agent network for inspecting, auditing, composing, and calling Open Agentic Web peer sites."
+  },
+  "llm_config": {
+    "model_name": "browser-local-or-byok",
+    "temperature": 0.2
+  },
+  "tools": [
+    {
+      "name": "orchestrator",
+      "function": {
+        "description": "Front agent that routes requests across local specialists (spec_auditor, peer_caller, network_architect) and approved external Open Agentic Web peers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "goal": {
+              "type": "string",
+              "description": "User or external agent request."
+            },
+            "target_url": {
+              "type": "string",
+              "description": "Optional URL of an Open Agentic Web site or .network.json to inspect or call."
+            }
+          },
+          "required": ["goal"]
+        }
+      },
+      "instructions": "Analyze the user's or peer agent's request. Route conformance/security checks to spec_auditor, live cross-origin peer calls to peer_caller (always enforcing visitor consent), and new agentic website manifest generation to network_architect. Synthesize concise, grounded results.",
+      "tools": [
+        "spec_auditor",
+        "peer_caller",
+        "network_architect",
+        "wwaw_guide",
+        "agent_customs",
+        "shutdown_clerk",
+        "plainly"
+      ]
+    },
+    {
+      "name": "spec_auditor",
+      "function": {
+        "description": "Fetches any public agent-manifest.json or .network.json via CORS and scores conformance against Worldwide Agentic Web MVP Profile 0.3 (0-100), checking graph structure, front agent, peer policies, and prompt-injection hygiene.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public HTTPS URL of an agentic website or .network.json file."
+            }
+          },
+          "required": ["url"]
+        }
+      },
+      "instructions": "Fetch the target artifact without credentials, validate Neuro SAN tools[] graph integrity, check for front agent reachability, verify CORS accessibility, scan instructions for prompt-injection or credential-exfiltration patterns, and return a transparent 0-100 conformance report.",
+      "tools": []
+    },
+    {
+      "name": "peer_caller",
+      "function": {
+        "description": "Resolves a symbolic peer link from links.json or a direct HTTPS URL, requests explicit visitor consent before cross-origin loading, and runs the peer network in the caller's browser sandbox.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "peer": {
+              "type": "string",
+              "description": "Symbolic peer name from links.json (e.g. wwaw_guide, agent_customs, shutdown_clerk, plainly) or direct .network.json URL."
+            },
+            "query": {
+              "type": "string",
+              "description": "Task to delegate to the peer agent network."
+            }
+          },
+          "required": ["peer", "query"]
+        }
+      },
+      "instructions": "Never contact a peer origin without explicit visitor approval. Strip all caller API keys and private context before fetching the peer's public JSON graph. Load the peer network definition into the tab-scoped browser runtime and report its agents, capabilities, and delegated response.",
+      "tools": []
+    },
+    {
+      "name": "network_architect",
+      "function": {
+        "description": "Generates a ready-to-deploy Open Agentic Web MVP Profile 0.3 bundle (agent-manifest.json, <site>.network.json, links.json) for any website domain.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "site_name": {
+              "type": "string",
+              "description": "Name of the website to agentify."
+            },
+            "purpose": {
+              "type": "string",
+              "description": "Core capability the agent network should provide."
+            }
+          },
+          "required": ["site_name", "purpose"]
+        }
+      },
+      "instructions": "Produce clean, data-only JSON artifacts conforming to Worldwide Agentic Web MVP Profile 0.3 with clear front_man routing, explicit peer_policy defaults, and BYOK inference support.",
+      "tools": []
+    }
+  ]
+}

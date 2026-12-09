@@ -1,0 +1,50 @@
+{
+  "spec_version": "0.3",
+  "site": {
+    "name": "AgentMesh Studio",
+    "description": "Browser-native Open Agentic Web runtime, MVP Profile 0.3 spec auditor, and consent-gated peer agent orchestrator.",
+    "homepage": "https://ntnfit.github.io/agentmesh-studio/",
+    "repository": "https://github.com/ntnfit/agentmesh-studio",
+    "license": "MIT"
+  },
+  "runtime": {
+    "module": "./runtime.js",
+    "execution": "browser",
+    "tab_scoped": true,
+    "zero_key_fallback": true
+  },
+  "links": "./links.json",
+  "inference": {
+    "default_mode": "local_deterministic",
+    "byok_supported": true,
+    "supported_providers": [
+      "openai",
+      "anthropic",
+      "gemini",
+      "openrouter",
+      "custom_openai_compatible"
+    ],
+    "credential_policy": "caller_origin_memory_only_never_shared_with_peers"
+  },
+  "peer_policy": {
+    "require_explicit_user_consent": true,
+    "send_credentials_to_peers": false,
+    "max_delegation_depth": 3,
+    "allowed_origins": [
+      "https://worldwideagenticweb.org",
+      "https://shutdown-clerk.pages.dev",
+      "https://sainath998.github.io",
+      "https://montbaga.github.io",
+      "https://agent-atlas-phi.vercel.app"
+    ]
+  },
+  "networks": [
+    {
+      "name": "agentmesh_studio",
+      "front_man": "orchestrator",
+      "hocon": "./agentmesh_studio.network.json",
+      "format": "json",
+      "description": "4-agent browser network that audits Open Agentic Web sites, calls external peer networks with visitor consent, and scaffolds spec-compliant agent manifests."
+    }
+  ]
+}

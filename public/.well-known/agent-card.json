@@ -1,0 +1,30 @@
+{
+  "name": "AgentMesh Studio",
+  "description": "Browser-native Open Agentic Web runtime, MVP Profile 0.3 spec auditor, and consent-gated peer agent orchestrator.",
+  "url": "https://ntnfit.github.io/agentmesh-studio/",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "spec_auditor",
+      "name": "Open Agentic Web Spec Auditor",
+      "description": "Audits any public Open Agentic Web site or .network.json for MVP Profile 0.3 conformance and prompt safety."
+    },
+    {
+      "id": "peer_caller",
+      "name": "Consent-Gated Peer Orchestrator",
+      "description": "Loads and invokes remote Open Agentic Web peer networks directly in the browser with explicit visitor approval."
+    },
+    {
+      "id": "network_architect",
+      "name": "Agentic Site Manifest Architect",
+      "description": "Generates spec-compliant agent-manifest.json, .network.json, and links.json bundles."
+    }
+  ]
+}
