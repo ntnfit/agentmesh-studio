@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "networks": {
+    "agentmesh_studio": {
+      "wwaw_guide": "https://worldwideagenticweb.org/wp-content/plugins/wwaw-agent-widget/assets/worldwide_agentic_web_widget/v1.0.9/worldwide_agentic_web_widget.network.json",
+      "shutdown_clerk": "https://shutdown-clerk.pages.dev/shutdown_clerk.network.json",
+      "plainly": "https://sainath998.github.io/plainly-agent/plainly_document_helper.network.json",
+      "agent_customs": "https://montbaga.github.io/agent-customs/agent_customs.network.json"
+    }
+  }
+}
